@@ -1,0 +1,561 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Merry Christmas, Ashley! ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #063d2b, #087344, #03452e);
+    color: white;
+    font-family: Georgia, serif;
+    overflow-x: hidden;
+}
+
+.container {
+    min-height: 100vh;
+    padding: 45px 20px 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+h1 {
+    font-size: clamp(35px, 7vw, 55px);
+    color: #fff2c6;
+    text-shadow: 0 0 15px #ffffff55;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #e7f5e9;
+    margin-bottom: 25px;
+    font-size: 16px;
+}
+
+/* Falling Picture */
+
+.picture-area {
+    height: 175px;
+    width: 180px;
+    margin-bottom: 10px;
+    position: relative;
+}
+
+.falling-picture {
+    width: 145px;
+    height: 145px;
+    object-fit: cover;
+    border: 5px solid white;
+    border-radius: 12px;
+    box-shadow: 0 5px 25px #0005;
+
+    opacity: 0;
+    transform: translateY(-250px) rotate(-12deg);
+
+    animation: fallPicture 1.8s ease-out 0.5s forwards;
+}
+
+@keyframes fallPicture {
+    0% {
+        opacity: 0;
+        transform: translateY(-250px) rotate(-12deg);
+    }
+
+    70% {
+        opacity: 1;
+        transform: translateY(15px) rotate(5deg);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) rotate(-3deg);
+    }
+}
+
+/* Envelope */
+
+.envelope-container {
+    cursor: pointer;
+    width: 260px;
+    height: 175px;
+    position: relative;
+    margin-top: 10px;
+    transition: transform 0.3s;
+    z-index: 2;
+}
+
+.envelope-container:hover {
+    transform: scale(1.04);
+}
+
+.envelope {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #f7dca2;
+    border-radius: 5px;
+    bottom: 0;
+    box-shadow: 0 10px 30px #0005;
+    overflow: visible;
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #edc982;
+    clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+    z-index: 3;
+}
+
+.flap {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 95px;
+    background: #ffe7b7;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top;
+    transition: transform 0.8s;
+    z-index: 4;
+}
+
+.heart {
+    position: absolute;
+    top: 65px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #b51f32;
+    font-size: 35px;
+    z-index: 5;
+}
+
+.envelope-label {
+    position: absolute;
+    bottom: -35px;
+    width: 100%;
+    color: white;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+}
+
+/* Envelope Open Animation */
+
+.envelope-container.open .flap {
+    transform: rotateX(180deg);
+}
+
+.envelope-container.open {
+    pointer-events: none;
+}
+
+/* Letter */
+
+.letter {
+    display: none;
+    width: min(100%, 600px);
+    background: #fffaf0;
+    color: #493b2e;
+    padding: 35px 30px;
+    border-radius: 12px;
+    margin-top: 45px;
+    text-align: left;
+    line-height: 1.85;
+    box-shadow: 0 10px 35px #0005;
+}
+
+.letter.show {
+    display: block;
+    animation: showLetter 1s ease forwards;
+}
+
+@keyframes showLetter {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.letter h2 {
+    text-align: center;
+    color: #a51e2c;
+    margin-bottom: 25px;
+    font-size: 27px;
+}
+
+.letter p {
+    margin-bottom: 18px;
+    font-size: 15px;
+    text-align: justify;
+}
+
+.signature {
+    margin-top: 30px;
+    text-align: right;
+    color: #a51e2c;
+    font-style: italic;
+    line-height: 1.8;
+}
+
+/* Instagram Button */
+
+.instagram-btn {
+    display: block;
+    width: fit-content;
+    margin: 25px auto 0;
+    padding: 12px 24px;
+    background: #a51e2c;
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.instagram-btn:hover {
+    background: #7d1420;
+    transform: translateY(-3px);
+}
+
+/* Snow Animation */
+
+.snow {
+    position: fixed;
+    top: -20px;
+    color: white;
+    pointer-events: none;
+    z-index: 10;
+    animation: snowfall linear forwards;
+}
+
+@keyframes snowfall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+/* Confetti Animation */
+
+.confetti {
+    position: fixed;
+    top: -15px;
+    width: 9px;
+    height: 13px;
+    z-index: 20;
+    pointer-events: none;
+    animation: confettiFall 3s linear forwards;
+}
+
+@keyframes confettiFall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 480px) {
+    .container {
+        padding: 35px 15px 50px;
+    }
+
+    h1 {
+        font-size: 36px;
+    }
+
+    .subtitle {
+        font-size: 14px;
+    }
+
+    .envelope-container {
+        width: 230px;
+        height: 155px;
+    }
+
+    .picture-area {
+        height: 165px;
+    }
+
+    .letter {
+        padding: 25px 20px;
+        margin-top: 45px;
+    }
+
+    .letter h2 {
+        font-size: 23px;
+    }
+
+    .letter p {
+        font-size: 14px;
+        line-height: 1.8;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Merry Christmas! 🎄</h1>
+
+    <p class="subtitle">
+        A little surprise for you, Ashley ❤️
+    </p>
+
+    <!-- Picture -->
+    <div class="picture-area">
+        <img
+            src="./images/photo1.png"
+            alt="Our picture"
+            class="falling-picture"
+        >
+    </div>
+
+    <!-- Envelope -->
+    <div
+        class="envelope-container"
+        id="envelope"
+        onclick="openLetter()"
+    >
+        <div class="envelope">
+            <div class="flap"></div>
+            <div class="heart">♥</div>
+        </div>
+
+        <p class="envelope-label">
+            Click the envelope to open 💌
+        </p>
+    </div>
+
+    <!-- Christmas Letter -->
+    <div class="letter" id="letter">
+
+        <h2>Merry Christmas, Ashley! ❤️</h2>
+
+        <p>
+            First of all, Merry Christmas to my beautiful girl!
+            You know naman how happy I am to have met you,
+            especially this year. I'm genuinely grateful na
+            nag-cross yung paths natin. I hope maging masaya ka
+            ngayong Christmas at sa darating na bagong taon.
+            Always take care of yourself and don't forget to
+            look after yourself, kasi someday, I hope I'll get
+            the chance to take care of you too.
+        </p>
+
+        <p>
+            I know we're still getting to know each other, and
+            there's so much more for us to discover about one
+            another. I don't want to rush things, especially
+            since we're in a long-distance courtship. I respect
+            your decisions, your boundaries, and the pace you're
+            comfortable with. I want us to enjoy this process
+            without feeling pressured to figure everything out
+            right away.
+        </p>
+
+        <p>
+            I also want you to know that I understand what you're
+            trying to tell me. Thank you for being honest about
+            your feelings and for explaining everything. I don't
+            want you to feel like you owe me a date or that you
+            have to make time for me just because I want to see
+            you. I would rather wait for a day when you're
+            genuinely available and comfortable, so we can both
+            enjoy that moment without rushing.
+        </p>
+
+        <p>
+            About what happened with your brother, please don't
+            blame yourself for something you didn't do. I
+            appreciate you apologizing, but I don't want you to
+            carry the responsibility for his words or actions.
+            What matters to me is how we communicate and
+            understand each other.
+        </p>
+
+        <p>
+            And about your past relationship, I want you to know
+            that you don't have to rush your healing just because
+            someone new came into your life. I don't expect you
+            to forget everything that happened, and I don't want
+            you to feel like you need to be completely okay just
+            to entertain my feelings. I understand that healing
+            takes time, and I respect that.
+        </p>
+
+        <p>
+            I also want you to know that I'm not here just to
+            fill an empty space in your life. I'm here because
+            I genuinely want to know you, understand you, and
+            appreciate you for who you are. I don't want you to
+            compare yourself to anyone from my past, and I hope
+            you won't feel the need to compare me to anyone from
+            yours either. I want us to build something that is
+            ours, at our own pace.
+        </p>
+
+        <p>
+            I can't promise you what the future holds, but I can
+            assure you that my intentions are genuine. I don't
+            expect you to give me an answer or a promise right
+            now. I just want to continue getting to know you and
+            show you through my actions that I mean what I say.
+        </p>
+
+        <p>
+            Thank you for being honest with me, for making time
+            for our conversations, for the laughs, and for
+            making my days a little more meaningful. I'm
+            genuinely happy that I got to know you, and I hope
+            we get to create more beautiful memories together.
+        </p>
+
+        <p>
+            Enjoy your Christmas, Ashley. Always take care of
+            yourself, and I hope the coming year brings you
+            happiness and everything good that you deserve.
+        </p>
+
+        <div class="signature">
+            Sincerely, ❤️<br>
+            Raymond.
+        </div>
+
+        <a
+            href="https://ig.me/m/YOUR_USERNAME"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="instagram-btn"
+        >
+            Enjoy po💌
+        </a>
+
+    </div>
+
+</div>
+
+<script>
+
+/* Open Envelope */
+
+function openLetter() {
+
+    const envelope = document.getElementById("envelope");
+    const letter = document.getElementById("letter");
+
+    if (envelope.classList.contains("open")) {
+        return;
+    }
+
+    envelope.classList.add("open");
+
+    setTimeout(() => {
+
+        letter.classList.add("show");
+
+        setTimeout(() => {
+            letter.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        }, 100);
+
+    }, 700);
+
+    createConfetti();
+}
+
+
+/* Snow Animation */
+
+function createSnow() {
+
+    const snow = document.createElement("div");
+
+    snow.className = "snow";
+    snow.innerHTML = "❄";
+
+    snow.style.left = Math.random() * 100 + "vw";
+
+    snow.style.fontSize =
+        (Math.random() * 12 + 8) + "px";
+
+    snow.style.opacity =
+        Math.random() * 0.7 + 0.3;
+
+    snow.style.animationDuration =
+        (Math.random() * 5 + 5) + "s";
+
+    document.body.appendChild(snow);
+
+    setTimeout(() => {
+        snow.remove();
+    }, 10000);
+}
+
+setInterval(createSnow, 250);
+
+
+/* Confetti Animation */
+
+function createConfetti() {
+
+    const colors = [
+        "#f7d154",
+        "#ff6b6b",
+        "#ffffff",
+        "#63d471",
+        "#ff9f43"
+    ];
+
+    for (let i = 0; i < 100; i++) {
+
+        const piece = document.createElement("div");
+
+        piece.className = "confetti";
+
+        piece.style.left =
+            Math.random() * 100 + "vw";
+
+        piece.style.backgroundColor =
+            colors[Math.floor(Math.random() * colors.length)];
+
+        piece.style.animationDuration =
+            (Math.random() * 2 + 2) + "s";
+
+        piece.style.animationDelay =
+            Math.random() * 1.5 + "s";
+
+        document.body.appendChild(piece);
+
+        setTimeout(() => {
+            piece.remove();
+        }, 5000);
+    }
+}
+
+</script>
+
+</body>
+</html>
